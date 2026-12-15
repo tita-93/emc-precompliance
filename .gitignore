@@ -10,3 +10,6 @@ venv/
 .idea/
 results/
 emc_report*/
+build/
+dist/
+*.spec

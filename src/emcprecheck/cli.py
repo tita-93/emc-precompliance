@@ -1,6 +1,7 @@
 """
 emcprecheck command line
 
+    emcprecheck gui                                    point-and-click window
     emcprecheck demo                                   conducted + radiated examples
     emcprecheck limits                                 list built-in limit lines and presets
     emcprecheck analyze scan.csv --limits conducted-b --factors lisn.csv --margin 6
@@ -43,6 +44,7 @@ def main(argv=None) -> int:
     a.add_argument("--title", default="EMC pre-scan")
     a.add_argument("-o", "--out", default="emc_report")
     sub.add_parser("limits", help="list built-in limit lines")
+    sub.add_parser("gui", help="open the point-and-click window")
     d = sub.add_parser("demo", help="run on synthetic example scans")
     d.add_argument("-o", "--out", default="emc_report_demo")
     c = sub.add_parser("capture", help="read a trace from an analyzer over VISA")
@@ -54,6 +56,11 @@ def main(argv=None) -> int:
     c.add_argument("--detector", default="POS")
     c.add_argument("-o", "--out", default="scan.csv")
     args = p.parse_args(argv)
+
+    if args.cmd == "gui":
+        from .gui import main as gui_main
+        gui_main()
+        return 0
 
     if args.cmd == "limits":
         print("Presets:")

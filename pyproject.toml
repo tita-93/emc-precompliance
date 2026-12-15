@@ -14,12 +14,15 @@ keywords = ["emc", "emi", "pre-compliance", "cispr 32", "en 55032", "fcc part 15
 dependencies = []
 
 [project.optional-dependencies]
-full = ["matplotlib>=3.5", "openpyxl>=3.0"]
+full = ["matplotlib>=3.5", "openpyxl>=3.0", "pillow>=9"]
 dev = ["pytest>=7", "matplotlib>=3.5", "openpyxl>=3.0"]
 capture = ["pyvisa>=1.12"]
 
 [project.scripts]
 emcprecheck = "emcprecheck.cli:main"
+
+[project.gui-scripts]
+emcprecheck-gui = "emcprecheck.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

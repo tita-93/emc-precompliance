@@ -8,7 +8,30 @@ Made for hardware engineers who want to know *before* booking the EMC lab whethe
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-![Conducted demo](docs/images/conducted_demo.png)
+![GUI](docs/images/gui_conducted_plot.png)
+
+---
+
+## Three ways to use it
+
+| You are... | Use |
+|---|---|
+| Not a programmer | **Windows app:** download `EMC-Precheck.exe` from [Releases](https://github.com/tita-93/emc-precompliance/releases), double-click, done |
+| Comfortable with Python | **GUI:** `emcprecheck-gui`, or **command line:** `emcprecheck analyze ...` |
+| Automating | Python API or command line in scripts and CI |
+
+---
+
+## The GUI
+
+1. **Scan file:** Browse to the CSV exported from your spectrum analyzer, or press **Conducted** / **Radiated** to load a demo.
+2. **Standard:** pick from the list, e.g. *EN 55032 / CISPR 32 Class B, conducted (QP + AV)*, *Class B radiated 3 m*, *FCC Part 15 Class B*, or *My own limit line (CSV)*.
+3. **Correction factors:** add your LISN, antenna factor and cable loss files with **Add file...**.
+4. **Settings:** scan detector (PK, QP, AV), safety margin, report title. Press **Run check**.
+
+You get a PASS / MARGINAL / FAIL banner with the worst margin, the plot, a summary per limit, the worst peaks to re-measure, and buttons to open the HTML report.
+
+![Worst peaks](docs/images/gui_radiated_peaks.png)
 
 ---
 
@@ -27,10 +50,17 @@ Made for hardware engineers who want to know *before* booking the EMC lab whethe
 
 ## Install
 
+**No Python:** download `EMC-Precheck.exe` from the [Releases](https://github.com/tita-93/emc-precompliance/releases) page (Windows).
+
+**With Python 3.10+:**
+
 ```bash
 pip install "emcprecheck[full] @ git+https://github.com/tita-93/emc-precompliance.git"
+emcprecheck-gui       # open the window
 # add [capture] to read traces from an analyzer over VISA
 ```
+
+On Linux, the GUI also needs `sudo apt install python3-tk`.
 
 ## Try it in 10 seconds
 
@@ -62,6 +92,10 @@ Exit code: `0` = PASS, `1` = MARGINAL or FAIL, so it also works in scripts and C
 ---
 
 ## Example output
+
+### Conducted emissions plot
+
+![Conducted demo](docs/images/conducted_demo.png)
 
 ### Conducted emissions (terminal)
 ```
