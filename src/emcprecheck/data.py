@@ -1,18 +1,4 @@
-"""
-data.py
-Loads spectrum scans and transducer factors.
-
-Scan CSV: a frequency column and a level column.
-  * frequency header decides the unit: freq_hz, freq_khz, freq_mhz, freq_ghz
-    (plain "freq" or "frequency" is guessed from the values)
-  * level in dBuV (default) or dBm (header contains "dbm"; converted with
-    +107 dB for a 50 ohm system)
-
-Transducer factor CSV (antenna factor, cable loss, LISN, attenuator,
-preamp gain as a negative number): freq column + factor in dB. Factors are
-interpolated in log-frequency and ADDED to the reading:
-    field strength [dBuV/m] = reading [dBuV] + antenna factor [dB/m] + cable loss [dB]
-"""
+"""Loads spectrum scans and transducer factors."""
 from __future__ import annotations
 
 import bisect

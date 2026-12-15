@@ -1,19 +1,4 @@
-"""
-analysis.py
-Compares a scan with limit lines and finds the worst emissions.
-
-Margin = limit - measured. Positive = below the limit (good).
-
-Verdict per limit, with a pre-compliance safety margin (default 6 dB,
-because a pre-scan setup is less accurate than an accredited lab):
-    PASS      worst margin >= safety margin
-    MARGINAL  0 <= worst margin < safety margin   (likely to fail at the lab)
-    FAIL      worst margin < 0
-
-A peak detector scan compared with QP or AV limits is CONSERVATIVE: peak
-is always >= quasi-peak >= average. If peak passes, QP and AV pass too.
-If it fails, re-measure the listed peaks with the real detector.
-"""
+"""Compares a scan with limit lines and finds the worst emissions."""
 from __future__ import annotations
 
 import math

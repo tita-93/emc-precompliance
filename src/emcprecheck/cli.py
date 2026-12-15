@@ -1,13 +1,4 @@
-"""
-emcprecheck command line
-
-    emcprecheck gui                                    point-and-click window
-    emcprecheck demo                                   conducted + radiated examples
-    emcprecheck limits                                 list built-in limit lines and presets
-    emcprecheck analyze scan.csv --limits conducted-b --factors lisn.csv --margin 6
-    emcprecheck analyze scan.csv --limits radiated-b-3m --factors antenna.csv cable.csv
-    emcprecheck capture --resource TCPIP0::192.168.1.70::inst0::INSTR --start 150e3 --stop 30e6 --rbw 9e3 -o scan.csv
-"""
+"""emcprecheck command line: analyze, limits, capture, demo and gui."""
 from __future__ import annotations
 
 import argparse

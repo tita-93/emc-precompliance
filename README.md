@@ -10,8 +10,6 @@ Made for hardware engineers who want to know *before* booking the EMC lab whethe
 
 ![GUI](docs/images/gui_conducted_plot.png)
 
----
-
 ## Three ways to use it
 
 | You are... | Use |
@@ -19,8 +17,6 @@ Made for hardware engineers who want to know *before* booking the EMC lab whethe
 | Not a programmer | **Windows app:** download `EMC-Precheck.exe` from [Releases](https://github.com/tita-93/emc-precompliance/releases), double-click, done |
 | Comfortable with Python | **GUI:** `emcprecheck-gui`, or **command line:** `emcprecheck analyze ...` |
 | Automating | Python API or command line in scripts and CI |
-
----
 
 ## The GUI
 
@@ -33,8 +29,6 @@ You get a PASS / MARGINAL / FAIL banner with the worst margin, the plot, a summa
 
 ![Worst peaks](docs/images/gui_radiated_peaks.png)
 
----
-
 ## Features
 
 * **Built-in limit lines:** CISPR 32 / EN 55032 Class A and B (conducted QP and AV, radiated 3 m and 10 m, 1 to 6 GHz) and FCC Part 15 Class B radiated. Sloped limits use log-frequency interpolation, as defined in the standard.
@@ -45,8 +39,6 @@ You get a PASS / MARGINAL / FAIL banner with the worst margin, the plot, a summa
 * **Scan import** from any analyzer CSV: Hz, kHz, MHz or GHz, dBµV or dBm (converted for 50 Ω).
 * **Optional capture** straight from a spectrum analyzer over VISA (Keysight, Rohde & Schwarz, Rigol style SCPI).
 * **Reports:** PNG plot, self-contained HTML, Excel (Summary, Peaks, Scan) and CSV.
-
----
 
 ## Install
 
@@ -89,8 +81,6 @@ emcprecheck limits
 
 Exit code: `0` = PASS, `1` = MARGINAL or FAIL, so it also works in scripts and CI.
 
----
-
 ## Example output
 
 ### Conducted emissions plot
@@ -125,8 +115,6 @@ One page with the verdict, plot, summary per limit and the worst peaks, colour-c
 | `<name>_summary.csv` | Worst margin and verdict per limit |
 | `<name>_peaks.csv` | Worst peaks per limit |
 
----
-
 ## Input formats
 
 **Scan CSV:** frequency + level. The header sets the unit.
@@ -156,8 +144,6 @@ freq_mhz,limit_dbuv
 30,60
 ```
 
----
-
 ## Built-in limits
 
 | Preset | Lines | Range |
@@ -169,8 +155,6 @@ freq_mhz,limit_dbuv
 | `radiated-a-10m` / `radiated-a-3m` | CISPR 32 Class A QP 40 / 47 and 50 / 57 dBµV/m | 30 MHz to 1 GHz |
 | `radiated-b-1g` | CISPR 32 Class B 3 m AV 50 / 54, PK 70 / 74 dBµV/m | 1 to 6 GHz |
 | `fcc-b-3m` | FCC Part 15 Class B QP 40 / 43.5 / 46 / 54 dBµV/m | 30 MHz to 1 GHz |
-
----
 
 ## Capture from an analyzer
 
@@ -185,8 +169,6 @@ save_scan("my_scan.csv", f, l)
 ```
 
 Use RBW 9 kHz for 150 kHz to 30 MHz and 120 kHz for 30 MHz to 1 GHz (CISPR 16 bandwidths). The SCPI commands sit in one dictionary (`capture.SCPI`) so you can adapt them to your analyzer. Full example: `examples/capture_and_check.py`.
-
----
 
 ## Good to know
 

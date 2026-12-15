@@ -1,7 +1,4 @@
-"""
-report.py
-Plot, CSV, Excel and a self-contained HTML report for an EMC pre-scan.
-"""
+"""Plot, CSV, Excel and a self-contained HTML report for an EMC pre-scan."""
 from __future__ import annotations
 
 import base64

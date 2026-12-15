@@ -1,16 +1,4 @@
-"""
-gui.py
-Point-and-click window for emcprecheck. No Python knowledge needed.
-
-    emcprecheck-gui        (or: emcprecheck gui, or: python -m emcprecheck gui)
-
-1. Choose your scan file (CSV from your analyzer), or press a demo button.
-2. Choose the standard / limit lines from the list (or your own limit CSV).
-3. Add correction factor files (LISN, antenna factor, cable loss...).
-4. Set the scan detector and safety margin, press Run.
-Results: PASS / MARGINAL / FAIL banner, plot, summary, worst peaks and the
-saved report files (HTML, Excel, CSV, PNG).
-"""
+"""Point-and-click window for emcprecheck. No Python knowledge needed."""
 from __future__ import annotations
 
 import csv
@@ -111,7 +99,7 @@ class App(tk.Tk):
         self._build()
         self.after(100, self._drain)
 
-    # ------------------------------------------------------------------ UI
+    # UI
     def _build(self) -> None:
         left = ttk.Frame(self, padding=12, width=380)
         left.pack(side="left", fill="y")
@@ -214,7 +202,7 @@ class App(tk.Tk):
         t.tag_configure("FAIL", background="#ffebee")
         return t
 
-    # ------------------------------------------------------------ actions
+    # actions
     def _pick_scan(self) -> None:
         p = filedialog.askopenfilename(title="Scan file", filetypes=[("CSV", "*.csv *.txt"), ("All", "*.*")])
         if p:

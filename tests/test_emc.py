@@ -16,7 +16,7 @@ def test_class_b_conducted_values():
     assert qp.value(500e3) == pytest.approx(56)
     # log-frequency interpolation: geometric middle of 150 k..500 k is half way
     assert qp.value(math.sqrt(150e3 * 500e3)) == pytest.approx(61)
-    assert qp.value(5e6) == pytest.approx(56)          # lower limit at the boundary
+    assert qp.value(5e6) == pytest.approx(56)  # lower limit at the boundary
     assert qp.value(10e6) == pytest.approx(60)
     assert av.value(1e6) == pytest.approx(46)
     assert math.isnan(qp.value(50e6))
@@ -41,8 +41,8 @@ def test_factor_interpolation():
 def test_verdicts():
     lim = get_limits(["cispr32-b-cond-av"])
     f = [1e6, 1.1e6, 1.2e6]
-    assert evaluate(f, [30, 35, 30], lim).results[0].verdict == "PASS"       # 11 dB margin
-    assert evaluate(f, [30, 42, 30], lim).results[0].verdict == "MARGINAL"   # 4 dB margin
+    assert evaluate(f, [30, 35, 30], lim).results[0].verdict == "PASS"  # 11 dB margin
+    assert evaluate(f, [30, 42, 30], lim).results[0].verdict == "MARGINAL"  # 4 dB margin
     r = evaluate(f, [30, 48, 30], lim)
     assert r.results[0].verdict == "FAIL" and r.verdict == "FAIL"
     assert r.results[0].peaks[0].freq_hz == 1.1e6
@@ -66,5 +66,5 @@ def test_cli_analyze(tmp_path):
     code = main(["analyze", os.path.join(EX, "radiated_scan_raw.csv"), "--limits", "radiated-b-3m",
                  "--factors", os.path.join(EX, "antenna_factor.csv"), os.path.join(EX, "cable_loss.csv"),
                  "-o", str(tmp_path)])
-    assert code == 1   # the example board fails at 150 MHz
+    assert code == 1  # the example board fails at 150 MHz
     assert (tmp_path / "radiated_scan_raw.html").exists()

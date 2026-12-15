@@ -1,16 +1,4 @@
-"""
-limits.py
-Emission limit lines. Values from CISPR 32 / EN 55032 (multimedia equipment)
-and FCC Part 15 Subpart B.
-
-Within a segment the limit is interpolated linearly in log(frequency), which
-is how "decreases with the logarithm of the frequency" is defined. At a
-boundary between two segments the LOWER limit applies.
-
-VERIFY: pre-compliance use only. Always check the edition of the standard
-your product is tested against (and any product family standard) before
-relying on these lines. Add your own lines with LimitLine or a CSV file.
-"""
+"""Emission limit lines. Values from CISPR 32 / EN 55032 (multimedia equipment)"""
 from __future__ import annotations
 
 import csv
@@ -28,8 +16,8 @@ Segment = Tuple[float, float, float, float]  # f_start_hz, f_stop_hz, level_star
 class LimitLine:
     key: str
     name: str
-    unit: str            # dBuV (conducted) or dBuV/m (radiated)
-    detector: str        # QP, AV or PK
+    unit: str  # dBuV (conducted) or dBuV/m (radiated)
+    detector: str  # QP, AV or PK
     segments: Sequence[Segment]
 
     @property

@@ -1,19 +1,9 @@
-"""
-capture.py
-Reads a trace from a spectrum analyzer or EMI receiver over VISA and saves
-it as a scan CSV that `emcprecheck analyze` understands.
-
-    CONNECTION OPTIONS (pick ONE, comment out the others)
-    RESOURCE = "TCPIP0::192.168.1.70::inst0::INSTR"       # Ethernet (VXI-11)
-    # RESOURCE = "TCPIP0::192.168.1.70::hislip0::INSTR"   # Ethernet (HiSLIP)
-    # RESOURCE = "TCPIP0::192.168.1.70::5025::SOCKET"     # Ethernet (socket)
-    # RESOURCE = "USB0::0x2A8D::0x0D0B::MY12345678::INSTR" # USB
-
-VERIFY: the commands below are the common SCPI set used by Keysight (X-series,
-N9320), Rohde & Schwarz (FPC, FPL, FSV) and Rigol (DSA) analyzers. Detector
-names and trace commands vary by model. The command strings are in the SCPI
-dict, so adapt them to your programming manual without touching the code.
-"""
+"""Reads a trace from a spectrum analyzer over VISA and saves it as a scan CSV."""
+# Connection: keep ONE line active and comment out the others.
+# RESOURCE = "TCPIP0::192.168.1.70::inst0::INSTR"       # Ethernet (VXI-11)
+# RESOURCE = "TCPIP0::192.168.1.70::hislip0::INSTR"   # Ethernet (HiSLIP)
+# RESOURCE = "TCPIP0::192.168.1.70::5025::SOCKET"     # Ethernet (socket)
+# RESOURCE = "USB0::0x2A8D::0x0D0B::MY12345678::INSTR" # USB
 from __future__ import annotations
 
 import csv
@@ -25,7 +15,7 @@ SCPI: Dict[str, str] = {
     "rbw": ":SENS:BAND:RES {rbw}",
     "points": ":SENS:SWE:POIN {n}",
     "points?": ":SENS:SWE:POIN?",
-    "detector": ":SENS:DET {det}",          # POS (peak), AVER, QPE (if supported)
+    "detector": ":SENS:DET {det}",  # POS (peak), AVER, QPE (if supported)
     "unit": ":UNIT:POW DBUV",
     "single": ":INIT:CONT OFF;:INIT:IMM;*OPC?",
     "format": ":FORM:DATA ASC",

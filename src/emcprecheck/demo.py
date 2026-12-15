@@ -1,12 +1,4 @@
-"""
-demo.py
-Realistic synthetic scans so you can see the whole flow without equipment:
-
-  conducted : a 400 kHz switching regulator on the mains port (LISN),
-              harmonics falling with frequency plus a noise floor.
-  radiated  : a board with a 25 MHz clock at 3 m, raw receiver reading in
-              dBuV plus a typical antenna factor and cable loss table.
-"""
+"""Realistic synthetic conducted and radiated scans to try the tool without equipment."""
 from __future__ import annotations
 
 import math
