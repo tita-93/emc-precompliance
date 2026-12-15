@@ -10,6 +10,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 
 from .analysis import EmcResult, peak_rows, summary_rows
+from .safe import safe_dict, safe_row
 
 VCOLOR = {"PASS": "#2e7d32", "MARGINAL": "#ef6c00", "FAIL": "#c62828", "NO DATA": "#757575"}
 VFILL = {"PASS": "C8E6C9", "MARGINAL": "FFE0B2", "FAIL": "FFCDD2"}
@@ -72,7 +73,7 @@ def _csv(rows: List[Dict], path: str) -> str:
         if rows:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
-            w.writerows(rows)
+            w.writerows(safe_dict(r) for r in rows)
     return path
 
 
@@ -92,7 +93,7 @@ def _excel(res: EmcResult, path: str) -> Optional[str]:
         for c in ws[1]:
             c.font = Font(bold=True)
         for r in rows:
-            ws.append(list(r.values()))
+            ws.append(safe_row(r.values()))
             cell = ws.cell(ws.max_row, len(r))
             if r["verdict"] in VFILL:
                 cell.fill = PatternFill("solid", fgColor=VFILL[r["verdict"]])

@@ -176,6 +176,21 @@ Use RBW 9 kHz for 150 kHz to 30 MHz and 120 kHz for 30 MHz to 1 GHz (CISPR 16 ba
 * **Safety margin:** pre-scan setups (no chamber, near-field, cheaper LISN) are less accurate than an accredited lab. 6 dB is a common rule of thumb.
 * **Not a certification.** Always check the current edition of the standard (and any product family standard) for your product.
 
+## Security
+
+* Runs fully on your computer: no accounts, no telemetry, nothing uploaded.
+* Exported CSV and Excel files are protected against formula injection.
+* Dependabot and CodeQL check the code and its libraries automatically.
+* Each Windows download comes with a `.sha256` file. Check it before running:
+
+```
+certutil -hashfile EMC-Precheck.exe SHA256
+```
+
+The printed value must match the `.sha256` file. The app is not code-signed yet, so Windows may show a SmartScreen warning: click **More info > Run anyway** only if the checksum matches.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. Made by [tita-93](https://github.com/tita-93). Not affiliated with CISPR, IEC, CENELEC or the FCC.

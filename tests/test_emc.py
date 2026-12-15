@@ -68,3 +68,9 @@ def test_cli_analyze(tmp_path):
                  "-o", str(tmp_path)])
     assert code == 1  # the example board fails at 150 MHz
     assert (tmp_path / "radiated_scan_raw.html").exists()
+
+
+def test_safe_cell():
+    from emcprecheck.safe import safe_cell
+    assert safe_cell("=1+1") == "'=1+1" and safe_cell("@cmd") == "'@cmd"
+    assert safe_cell("Class B") == "Class B" and safe_cell(-3.5) == -3.5
