@@ -176,6 +176,25 @@ Use RBW 9 kHz for 150 kHz to 30 MHz and 120 kHz for 30 MHz to 1 GHz (CISPR 16 ba
 * **Safety margin:** pre-scan setups (no chamber, near-field, cheaper LISN) are less accurate than an accredited lab. 6 dB is a common rule of thumb.
 * **Not a certification.** Always check the current edition of the standard (and any product family standard) for your product.
 
+## Windows app: if it is blocked
+
+The app is new and not code-signed yet, so Windows and browsers may warn about it. Check the checksum first (see Security below), then:
+
+**1. The browser blocks the download** ("not commonly downloaded" or "could harm your device")
+* Edge: click **...** next to the download, then **Keep**, **Show more**, **Keep anyway**.
+* Chrome: open Downloads (Ctrl+J) and click **Keep**.
+
+**2. A blue window appears when you open it** ("Windows protected your PC")
+* Click **More info**, then **Run anyway**.
+
+**3. Windows Security deletes it** ("Threat found")
+* This is a false positive that is common for apps built with Python.
+* Open **Windows Security > Virus & threat protection > Protection history**, choose the item, then **Actions > Allow on device**.
+
+Only allow the app if the checksum matches the `.sha256` file. On a work or school computer, IT may block unknown apps completely: use a personal computer or the Python install instead.
+
+The first start can take 10 to 20 seconds while the app unpacks.
+
 ## Security
 
 * Runs fully on your computer: no accounts, no telemetry, nothing uploaded.
@@ -187,7 +206,7 @@ Use RBW 9 kHz for 150 kHz to 30 MHz and 120 kHz for 30 MHz to 1 GHz (CISPR 16 ba
 certutil -hashfile EMC-Precheck.exe SHA256
 ```
 
-The printed value must match the `.sha256` file. The app is not code-signed yet, so Windows may show a SmartScreen warning: click **More info > Run anyway** only if the checksum matches.
+The printed value must match the `.sha256` file.
 
 Found a security problem? See [SECURITY.md](SECURITY.md).
 
