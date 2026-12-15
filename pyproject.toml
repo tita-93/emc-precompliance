@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emcprecheck"
+version = "0.1.0"
+description = "EMC pre-compliance: compare spectrum analyzer scans with CISPR 32 / EN 55032 / FCC Part 15 limits, with transducer factors, margins, peak list and HTML/Excel reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "tita-93" }]
+keywords = ["emc", "emi", "pre-compliance", "cispr 32", "en 55032", "fcc part 15", "conducted emissions", "radiated emissions", "spectrum analyzer"]
+dependencies = []
+
+[project.optional-dependencies]
+full = ["matplotlib>=3.5", "openpyxl>=3.0"]
+dev = ["pytest>=7", "matplotlib>=3.5", "openpyxl>=3.0"]
+capture = ["pyvisa>=1.12"]
+
+[project.scripts]
+emcprecheck = "emcprecheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
